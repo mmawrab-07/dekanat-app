@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="/p/imkoniyatlar/app.css">
+<section class="head"><div><h1>{{title}}</h1><p class="muted">E’lon ma’lumotlarini to‘ldiring. Har bir satr alohida talab yoki hujjat hisoblanadi.</p></div><a class="btn" href="/admin/imkoniyatlar">← Ro‘yxatga qaytish</a></section>
+<form class="card imk-form" method="post" action="{{#if isNew}}/admin/imkoniyatlar/yangi{{else}}/admin/imkoniyatlar/tahrirlash/{{e.id}}{{/if}}">{{> csrf}}
+  <div class="grid two">
+    <div class="field"><label for="sarlavha">E’lon sarlavhasi *</label><input id="sarlavha" name="sarlavha" required maxlength="200" value="{{e.sarlavha}}"></div>
+    <div class="field"><label for="tashkilot">Tashkilot *</label><input id="tashkilot" name="tashkilot" required maxlength="200" value="{{e.tashkilot}}"></div>
+    <div class="field"><label for="kategoriya_id">Kategoriya *</label><select id="kategoriya_id" name="kategoriya_id" required><option value="">Tanlang</option>{{#each kategoriyalar}}<option value="{{id}}" {{sel ../e.kategoriya_id id}}>{{nomi}}</option>{{/each}}</select></div>
+    <div class="field"><label for="davlat">Davlat</label><input id="davlat" name="davlat" maxlength="100" value="{{e.davlat}}"></div>
+    <div class="field"><label for="yonalish">Yo‘nalish</label><input id="yonalish" name="yonalish" maxlength="160" value="{{e.yonalish}}"></div>
+    {{#if (eq role 'admin')}}<div class="field"><label for="fakultet_id">Fakultet (bo‘sh — barcha uchun)</label><select id="fakultet_id" name="fakultet_id"><option value="">Barcha fakultetlar</option>{{#each fakultetlar}}<option value="{{id}}" {{sel ../e.fakultet_id id}}>{{nomi}}</option>{{/each}}</select></div>{{/if}}
+    <div class="field"><label for="minimal_kurs">Minimal kurs</label><input id="minimal_kurs" name="minimal_kurs" type="number" min="1" max="6" value="{{e.minimal_kurs}}"></div>
+    <div class="field"><label for="maksimal_kurs">Maksimal kurs</label><input id="maksimal_kurs" name="maksimal_kurs" type="number" min="1" max="6" value="{{e.maksimal_kurs}}"></div>
+    <div class="field"><label for="deadline">Ariza muddati</label><input id="deadline" name="deadline" type="date" value="{{e.deadline}}"></div>
+    <div class="field"><label for="boshlanish_sana">Boshlanish sanasi</label><input id="boshlanish_sana" name="boshlanish_sana" type="date" value="{{e.boshlanish_sana}}"></div>
+    <div class="field"><label for="tugash_sana">Tugash sanasi</label><input id="tugash_sana" name="tugash_sana" type="date" value="{{e.tugash_sana}}"></div>
+    <div class="field"><label for="moliyaviy_miqdor">Moliyaviy miqdor</label><input id="moliyaviy_miqdor" name="moliyaviy_miqdor" type="number" min="0" step="0.01" value="{{e.moliyaviy_miqdor}}"></div>
+    <div class="field"><label for="valyuta">Valyuta (3 harf)</label><input id="valyuta" name="valyuta" maxlength="3" minlength="3" value="{{#if e.valyuta}}{{e.valyuta}}{{else}}UZS{{/if}}"></div>
+    <div class="field"><label for="tashqi_havola">Rasmiy havola (https://)</label><input id="tashqi_havola" name="tashqi_havola" type="url" value="{{e.tashqi_havola}}"></div>
+    <div class="field"><label for="aloqa">Aloqa ma’lumoti</label><input id="aloqa" name="aloqa" maxlength="300" value="{{e.aloqa}}"></div>
+  </div>
+  <div class="field"><label for="qisqa_tavsif">Qisqa tavsif *</label><textarea id="qisqa_tavsif" name="qisqa_tavsif" rows="2" maxlength="500" required>{{e.qisqa_tavsif}}</textarea></div>
+  <div class="field"><label for="toliq_tavsif">To‘liq tavsif *</label><textarea id="toliq_tavsif" name="toliq_tavsif" rows="7" required>{{e.toliq_tavsif}}</textarea></div>
+  <div class="grid two"><div class="field"><label for="talablar">Talablar (har biri yangi qatorda)</label><textarea id="talablar" name="talablar" rows="5">{{e.talablar}}</textarea></div><div class="field"><label for="hujjatlar">Kerakli hujjatlar (har biri yangi qatorda)</label><textarea id="hujjatlar" name="hujjatlar" rows="5">{{e.hujjatlar}}</textarea></div></div>
+  <div class="field"><label for="status">E’lon holati</label><select id="status" name="status"><option value="qoralama" {{sel e.status 'qoralama'}}>Qoralama</option><option value="tekshiruvda" {{sel e.status 'tekshiruvda'}}>Tekshiruvda</option><option value="faol" {{sel e.status 'faol'}}>Faol</option><option value="rad_etildi" {{sel e.status 'rad_etildi'}}>Rad etildi</option><option value="arxiv" {{sel e.status 'arxiv'}}>Arxiv</option></select></div>
+  <div class="imk-form-actions"><button class="btn btn-primary" type="submit">Saqlash</button><a class="btn" href="/admin/imkoniyatlar">Bekor qilish</a></div>
+</form>

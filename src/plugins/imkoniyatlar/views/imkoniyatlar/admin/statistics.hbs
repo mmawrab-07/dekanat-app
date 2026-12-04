@@ -1,0 +1,4 @@
+<link rel="stylesheet" href="/p/imkoniyatlar/app.css">
+<section class="head"><div><h1>Imkoniyatlar statistikasi</h1><p class="muted">E’lonlar bo‘yicha umumiy ko‘rsatkichlar.</p></div><a class="btn" href="/admin/imkoniyatlar">← Boshqaruvga qaytish</a></section>
+<div class="imk-stats"><div class="imk-stat"><strong>{{stat.jami}}</strong><span>Jami e’lon</span></div><div class="imk-stat"><strong>{{stat.faol}}</strong><span>Faol</span></div><div class="imk-stat"><strong>{{stat.qoralama}}</strong><span>Qoralama</span></div><div class="imk-stat"><strong>{{stat.muddati_otgan}}</strong><span>Muddati o‘tgan</span></div></div>
+<section class="card"><h2>Kategoriyalar bo‘yicha</h2><div class="table-wrap"><table class="table"><thead><tr><th>Kategoriya</th><th>E’lonlar soni</th></tr></thead><tbody>{{#each categoriesStat}}<tr><td>{{nomi}}</td><td>{{jami}}</td></tr>{{/each}}</tbody></table></div></section>

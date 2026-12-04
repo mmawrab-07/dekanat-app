@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="/p/imkoniyatlar/app.css">
+<div class="head"><div><a href="/imkoniyatlar" class="muted">← Imkoniyatlar</a><h1>{{elon.sarlavha}}</h1><p class="muted">{{elon.tashkilot}}{{#if elon.davlat}} · {{elon.davlat}}{{/if}} · {{elon.kategoriya}}</p></div></div>
+<div class="imk-detail-grid">
+  <main class="card imk-detail">
+    <div class="imk-detail-top"><span class="badge">{{elon.status}}</span>{{#if elon.deadline}}<strong>Ariza muddati: {{sana elon.deadline}}</strong>{{/if}}</div>
+    <h2>Imkoniyat haqida</h2><p class="imk-preserve">{{elon.toliq_tavsif}}</p>
+    {{#if elon.talablar.length}}<h2>Talablar</h2><ul>{{#each elon.talablar}}<li>{{nomi}}</li>{{/each}}</ul>{{/if}}
+    {{#if elon.hujjatlar.length}}<h2>Kerakli hujjatlar</h2><ul>{{#each elon.hujjatlar}}<li>{{nomi}}</li>{{/each}}</ul>{{/if}}
+    {{#if elon.aloqa}}<h2>Aloqa</h2><p>{{elon.aloqa}}</p>{{/if}}
+    {{#if elon.tashqi_havola}}<a class="btn btn-primary" href="{{elon.tashqi_havola}}" target="_blank" rel="noopener noreferrer">Rasmiy saytga o‘tish ↗</a>{{/if}}
+  </main>
+  <aside class="card imk-side">
+    <h2>Qisqacha ma’lumot</h2>
+    <dl><dt>Tashkilot</dt><dd>{{elon.tashkilot}}</dd><dt>Yo‘nalish</dt><dd>{{#if elon.yonalish}}{{elon.yonalish}}{{else}}Ko‘rsatilmagan{{/if}}</dd><dt>Kurs</dt><dd>{{#if elon.minimal_kurs}}{{elon.minimal_kurs}}{{else}}1{{/if}} – {{#if elon.maksimal_kurs}}{{elon.maksimal_kurs}}{{else}}6{{/if}}</dd><dt>Miqdor</dt><dd>{{#if elon.moliyaviy_miqdor}}{{elon.moliyaviy_miqdor}} {{elon.valyuta}}{{else}}Ko‘rsatilmagan{{/if}}</dd></dl>
+    {{#if eligibility}}<div class="imk-eligibility"><strong>Talabga dastlabki moslik:</strong><span class="badge">{{eligibility.status}}</span><ul>{{#each eligibility.reasons}}<li>{{this}}</li>{{/each}}</ul><p class="muted">Bu avtomatik dastlabki tekshiruv. Yakuniy talablarni tashkilot e’lonidan tekshiring.</p></div>{{/if}}
+    {{#if isStudent}}
+    {{#if elon.saved}}
+      <form data-once method="post" action="/imkoniyatlar/saqlanganlardan-ochirish/{{elon.id}}">{{> csrf}}<button class="btn btn-block" type="submit">Saqlanganlardan olib tashlash</button></form>
+    {{else}}
+      <form data-once method="post" action="/imkoniyatlar/saqlash/{{elon.id}}">{{> csrf}}<button class="btn btn-block" type="submit">Saqlab qo‘yish</button></form>
+    {{/if}}
+    {{#if elon.application}}<p class="alert info">Bu imkoniyat arizalaringiz ro‘yxatida.</p>{{else}}<form data-once method="post" action="/imkoniyatlar/ariza-yaratish/{{elon.id}}">{{> csrf}}<button class="btn btn-primary btn-block" type="submit">Ariza jarayonini kuzatish</button></form>{{/if}}
+    <p class="muted">Eslatma: ariza rasmiy tashkilot saytida topshiriladi. Bu yerda jarayonni o‘zingiz kuzatib borasiz.</p>
+    {{/if}}
+  </aside>
+</div>

@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="/p/imkoniyatlar/app.css">
+<section class="head">
+  <div><h1>Talaba imkoniyatlari</h1><p class="muted">Stipendiya, grant, tanlov va amaliyotlarni bir joydan toping.</p></div>
+  <div class="imk-actions"><a class="btn" href="/imkoniyatlar/saqlanganlar">Saqlanganlar</a><a class="btn" href="/imkoniyatlar/arizalarim">Mening arizalarim</a></div>
+</section>
+<section class="imk-stats">
+  <div class="imk-stat"><strong>{{jami}}</strong><span>Topilgan imkoniyat</span></div>
+  <div class="imk-stat"><strong>{{pages}}</strong><span>Sahifalar</span></div>
+  <div class="imk-stat"><strong>7</strong><span>Asosiy kategoriya</span></div>
+</section>
+<form class="card imk-filters" method="get" action="/imkoniyatlar">
+  <div class="field"><label for="q">Qidiruv</label><input id="q" name="q" value="{{f.q}}" placeholder="Stipendiya, tashkilot yoki yo‘nalish"></div>
+  <div class="field"><label for="kategoriya">Kategoriya</label><select id="kategoriya" name="kategoriya"><option value="">Barcha kategoriyalar</option>{{#each kategoriyalar}}<option value="{{slug}}" {{sel ../f.kategoriya slug}}>{{nomi}}</option>{{/each}}</select></div>
+  <div class="field"><label for="davlat">Davlat</label><input id="davlat" name="davlat" value="{{f.davlat}}" placeholder="Masalan, O‘zbekiston"></div>
+  <div class="field"><label for="kurs">Kurs</label><select id="kurs" name="kurs"><option value="">Barcha kurslar</option>{{#each (range 1 6)}}<option value="{{this}}" {{sel ../f.kurs this}}>{{this}}-kurs</option>{{/each}}</select></div>
+  <div class="imk-filter-actions"><button class="btn btn-primary" type="submit">Qidirish</button><a class="btn" href="/imkoniyatlar">Tozalash</a></div>
+</form>
+{{#if rows.length}}
+  <div class="imk-grid">
+    {{#each rows}}
+      <article class="card imk-card">
+        <div class="imk-card-top"><span class="badge">{{kategoriya}}</span>{{#if deadline}}<span class="muted">Deadline: {{sana deadline}}</span>{{else}}<span class="muted">Muddat belgilanmagan</span>{{/if}}</div>
+        <h2><a href="/imkoniyatlar/{{id}}">{{sarlavha}}</a></h2>
+        <p class="muted">{{tashkilot}}{{#if davlat}} · {{davlat}}{{/if}}</p>
+        <p>{{qisqa_tavsif}}</p>
+        {{#if yonalish}}<p class="imk-meta">Yo‘nalish: {{yonalish}}</p>{{/if}}
+        <div class="imk-card-bottom"><span class="muted">{{#if moliyaviy_miqdor}}{{moliyaviy_miqdor}} {{valyuta}}{{else}}Moliyaviy miqdor ko‘rsatilmagan{{/if}}</span><a class="btn btn-primary btn-sm" href="/imkoniyatlar/{{id}}">Batafsil</a></div>
+      </article>
+    {{/each}}
+  </div>
+  <nav class="imk-pagination" aria-label="Sahifalar">
+    {{#if (gt page 1)}}<a class="btn" href="{{qs '/imkoniyatlar' (hash q=f.q kategoriya=f.kategoriya davlat=f.davlat kurs=f.kurs page=(add page -1))}}">Oldingi</a>{{/if}}
+    <span>{{page}} / {{pages}}</span>
+    {{#if (gt pages page)}}<a class="btn" href="{{qs '/imkoniyatlar' (hash q=f.q kategoriya=f.kategoriya davlat=f.davlat kurs=f.kurs page=(add page 1))}}">Keyingi</a>{{/if}}
+  </nav>
+{{else}}
+  <div class="card empty"><h2>Imkoniyat topilmadi</h2><p class="muted">Qidiruv yoki filter shartlarini o‘zgartirib ko‘ring.</p><a class="btn" href="/imkoniyatlar">Barcha imkoniyatlar</a></div>
+{{/if}}
