@@ -31,7 +31,7 @@
 
     <div class="field">
       <label for="parol">{{#if isNew}}Vaqtinchalik parol{{else}}Yangi parol{{/if}}</label>
-      <input type="text" id="parol" name="parol" {{#if isNew}}required minlength="8"{{/if}} autocomplete="off">
+      <input type="password" id="parol" name="parol" {{#if isNew}}required minlength="8"{{/if}} autocomplete="new-password">
       <div class="hint">
         {{#if isNew}}
           Kamida 8 belgi. Birinchi kirishda almashtirish so'raladi.
@@ -50,15 +50,7 @@
 
     <div class="field">
       <label for="email">Email</label>
-      <input
-        type="email"
-        id="email"
-        name="email"
-        value="{{u.email}}"
-        maxlength="254"
-        placeholder="example@gmail.com"
-        autocomplete="email"
-      >
+      <input type="email" id="email" name="email" value="{{u.email}}" maxlength="254" placeholder="example@gmail.com" autocomplete="email">
       {{> err msg=errors.email}}
     </div>
   </div>
